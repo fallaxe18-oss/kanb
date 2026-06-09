@@ -1,0 +1,20 @@
+{
+  "name": "KanbanBoardFree — Free Kanban Board",
+  "short_name": "KanbanFree",
+  "description": "The best free kanban board online. Unlimited boards, lists & cards, AI summaries, focus timer, real-time collaboration. No signup required.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0070f3",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    { "src": "/apple-touch-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "New card", "url": "/app?action=new", "icons": [{ "src": "/favicon.svg", "sizes": "any" }] },
+    { "name": "Command palette", "url": "/app?cmdk=1", "icons": [{ "src": "/favicon.svg", "sizes": "any" }] }
+  ]
+}

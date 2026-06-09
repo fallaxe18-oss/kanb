@@ -1,0 +1,30 @@
+---
+import Base from '~/layouts/Base.astro';
+const templates = [
+  { name: 'Sprint board', desc: 'Backlog → In progress → In review → Done, with weekly capacity tracking.' },
+  { name: 'Content calendar', desc: 'Pitches, drafts, scheduled, published. Color-coded by channel.' },
+  { name: 'Personal todos', desc: 'Today, This week, Later, Someday. With weekly review ritual.' },
+  { name: 'Client workspace', desc: 'Discovery, design, build, handoff. Public read-only share link per phase.' },
+  { name: 'Bug triage', desc: 'New, reproducing, fixing, fix shipped. Linked to a Sentry project.' },
+  { name: 'OKR tracker', desc: 'Objective, key results, weekly check-in, end-of-quarter score.' },
+];
+---
+<Base title="Templates — KanbanBoardFree" description="Pre-built workflow templates to get your board going in 30 seconds." canonical="https://kanbanboardfree.xyz/docs/templates">
+  <main style="max-width: 960px; margin: 0 auto; padding: var(--spacing-7) var(--spacing-5);">
+    <p class="eyebrow">Docs</p>
+    <h1 style="margin-top: var(--spacing-4);">Templates</h1>
+    <p style="color: var(--color-ink-soft); margin-top: var(--spacing-3); line-height: 1.6;">
+      Six pre-built boards you can clone from inside the app
+      (<kbd>⌘K</kbd> → Templates) or import from the gallery here.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-5); margin-top: var(--spacing-5);">
+      {templates.map((t) => (
+        <article style="background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: var(--spacing-5); box-shadow: var(--shadow-1);">
+          <h3 style="margin: 0 0 var(--spacing-2);">{t.name}</h3>
+          <p style="color: var(--color-ink-soft); line-height: 1.5; font-size: var(--text-sm);">{t.desc}</p>
+          <a href="/app" class="btn btn--ghost btn--sm" style="margin-top: var(--spacing-4);">Use template →</a>
+        </article>
+      ))}
+    </div>
+  </main>
+</Base>

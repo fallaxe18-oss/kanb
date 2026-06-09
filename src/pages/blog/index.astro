@@ -1,0 +1,177 @@
+---
+import Base from '~/layouts/Base.astro';
+import Topbar from '~/components/landing/Topbar.astro';
+import Footer from '~/components/landing/Footer.astro';
+
+const posts = [
+  {
+    title: 'Why We Built the Fastest Free Kanban Board',
+    slug: 'why-fastest-free-kanban',
+    date: '2026-06-01',
+    excerpt: 'Most kanban tools are slow, bloated, and behind paywalls. Here\'s why we built KanbanBoardFree differently.',
+    readTime: '5 min read',
+    category: 'Product',
+  },
+  {
+    title: 'Kanban vs Scrum: Which is Right for Your Team?',
+    slug: 'kanban-vs-scrum',
+    date: '2026-05-15',
+    excerpt: 'A practical guide to choosing between Kanban and Scrum for your team\'s workflow.',
+    readTime: '8 min read',
+    category: 'Guide',
+  },
+  {
+    title: 'How to Migrate from Trello to KanbanBoardFree',
+    slug: 'migrate-from-trello',
+    date: '2026-05-01',
+    excerpt: 'Step-by-step guide to importing your Trello boards, cards, and labels into KanbanBoardFree.',
+    readTime: '4 min read',
+    category: 'Tutorial',
+  },
+  {
+    title: '10 Kanban Best Practices for Remote Teams',
+    slug: 'kanban-best-practices-remote',
+    date: '2026-04-20',
+    excerpt: 'Practical tips for using Kanban boards effectively with distributed teams.',
+    readTime: '6 min read',
+    category: 'Guide',
+  },
+  {
+    title: 'The Psychology of Visual Task Management',
+    slug: 'psychology-visual-task-management',
+    date: '2026-04-05',
+    excerpt: 'Why visual boards help us process information faster and make better decisions.',
+    readTime: '7 min read',
+    category: 'Research',
+  },
+  {
+    title: 'Building a PWA Kanban Board: Technical Deep Dive',
+    slug: 'building-pwa-kanban',
+    date: '2026-03-20',
+    excerpt: 'How we built KanbanBoardFree as a Progressive Web App with offline support.',
+    readTime: '10 min read',
+    category: 'Engineering',
+  },
+];
+---
+<Base
+  title="Blog — Kanban Tips, Guides & Product Updates"
+  description="Read the latest Kanban guides, product updates, and best practices from KanbanBoardFree. Learn how to manage projects more effectively."
+  canonical="https://kanbanboardfree.xyz/blog"
+>
+  <Topbar />
+
+  <section class="section" style="padding-top:var(--spacing-5xl);">
+    <div class="section__head" style="text-align:center;">
+      <p class="section__label">Blog</p>
+      <h1 class="section__title">Insights for better workflows.</h1>
+      <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+        Guides, product updates, and practical tips for teams who want to ship faster.
+      </p>
+    </div>
+
+    <div class="blog-grid">
+      {posts.map((post, i) => (
+        <article class={`blog-card reveal ${i === 0 ? 'blog-card--featured' : ''}`}>
+          <div class="blog-card__meta">
+            <span class="blog-card__category">{post.category}</span>
+            <span class="blog-card__dot">·</span>
+            <time class="blog-card__date" datetime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+            <span class="blog-card__dot">·</span>
+            <span class="blog-card__read-time">{post.readTime}</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+          </h2>
+          <p class="blog-card__excerpt">{post.excerpt}</p>
+          <a href={`/blog/${post.slug}`} class="blog-card__link">
+            Read more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Footer />
+
+  <script is:inline>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); });
+        }, { threshold: 0.10 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (min-width: 768px) {
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .blog-card--featured { grid-column: span 2; }
+  }
+  .blog-card {
+    background: var(--color-canvas);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-level-2);
+    transition: box-shadow 150ms ease, transform 150ms ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-card:hover { box-shadow: var(--shadow-level-3); transform: translateY(-2px); }
+  .blog-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-mute);
+  }
+  .blog-card__category {
+    color: var(--color-link);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .blog-card__dot { color: var(--color-hairline-strong); }
+  .blog-card__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: var(--tracking-display-sm);
+    line-height: 1.3;
+    margin-bottom: var(--spacing-sm);
+  }
+  .blog-card__title a { color: var(--color-ink); }
+  .blog-card__title a:hover { color: var(--color-link); }
+  .blog-card__excerpt {
+    font-size: 0.875rem;
+    color: var(--color-body);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: var(--spacing-md);
+  }
+  .blog-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-link);
+  }
+  .blog-card__link:hover { color: var(--color-link-deep); }
+</style>

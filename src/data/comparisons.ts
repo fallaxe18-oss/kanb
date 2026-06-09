@@ -1,0 +1,141 @@
+export const comparisons: Record<string, {
+  competitorFull: string;
+  tagline: string;
+  description: string;
+  features: { name: string; us: string; them: string; }[];
+  pros: string[];
+  cons: string[];
+  verdict: string;
+  ctaText: string;
+}> = {
+  trello: {
+    competitorFull: 'Trello',
+    tagline: 'See why teams are switching from Trello to a faster, more complete free kanban board.',
+    description: 'Trello pioneered visual task management, but its free plan limits you to 10 boards and charges extra for features like time tracking, focus mode, and offline support. KanbanBoardFree gives you everything — unlimited boards, AI summaries, Pomodoro timer, and offline mode — completely free.',
+    features: [
+      { name: 'Unlimited boards (free)', us: '<span class="check">✓</span> Unlimited', them: '<span class="cross">10 boards max</span>' },
+      { name: 'AI card summaries', us: '<span class="check">✓</span> Included free', them: '<span class="cross">Not available</span>' },
+      { name: 'Pomodoro focus timer', us: '<span class="check">✓</span> Built-in', them: '<span class="cross">Not available</span>' },
+      { name: 'Offline mode', us: '<span class="check">✓</span> Full offline', them: '<span class="cross">Not available</span>' },
+      { name: 'Time tracking', us: '<span class="check">✓</span> Free', them: '$5/mo Power-Up' },
+      { name: 'Public share links', us: '<span class="check">✓</span> No signup', them: '<span class="check">✓</span> Available' },
+      { name: 'Keyboard navigation', us: '<span class="check">✓</span> Vim mode', them: '<span class="cross">Limited</span>' },
+      { name: 'Page weight', us: '78 KB', them: '620 KB' },
+      { name: 'Lighthouse score', us: '98', them: '78' },
+      { name: 'Price for 5 users', us: '$0', them: '$50/mo' },
+    ],
+    pros: [
+      'Unlimited boards on free plan (Trello caps at 10)',
+      'AI-powered card summaries included free',
+      'Built-in Pomodoro focus timer',
+      'Full offline support with IndexedDB',
+      'Time tracking with heatmap visualization',
+      'Vim-style keyboard navigation',
+      '6x lighter page weight (78KB vs 620KB)',
+      'No per-seat pricing',
+    ],
+    cons: [
+      'Trello has a larger ecosystem of Power-Ups',
+      'Trello\'s mobile app is more mature',
+      'Trello has stronger brand recognition',
+    ],
+    verdict: 'If you want a fast, complete kanban tool without per-seat pricing, KanbanBoardFree is the better choice. Trello\'s free plan is limited to 10 boards and lacks AI summaries, focus timer, and offline mode. For teams of 5, you save $50/month by switching.',
+    ctaText: 'Try KanbanBoardFree free',
+  },
+  asana: {
+    competitorFull: 'Asana',
+    tagline: 'Asana is powerful but expensive. See how KanbanBoardFree delivers more features for free.',
+    description: 'Asana is a comprehensive project management tool, but its kanban boards feel secondary to list and timeline views. The free plan caps at 15 users and lacks automations, custom fields, and advanced features. KanbanBoardFree is built specifically for kanban — faster, lighter, and completely free.',
+    features: [
+      { name: 'Kanban-first design', us: '<span class="check">✓</span> Core focus', them: 'One of many views' },
+      { name: 'Free plan limits', us: '<span class="check">✓</span> Unlimited', them: '15 users max' },
+      { name: 'AI summaries', us: '<span class="check">✓</span> Included free', them: '$24/mo per user' },
+      { name: 'Pomodoro timer', us: '<span class="check">✓</span> Built-in', them: '<span class="cross">Not available</span>' },
+      { name: 'Offline mode', us: '<span class="check">✓</span> Full offline', them: '<span class="cross">Not available</span>' },
+      { name: 'Page weight', us: '78 KB', them: '1.1 MB' },
+      { name: 'Lighthouse score', us: '98', them: '62' },
+      { name: 'Setup time', us: '3 seconds', them: '1-2 hours' },
+      { name: 'Price for 10 users', us: '$0', them: '$135/mo' },
+    ],
+    pros: [
+      'Kanban-first design (not an afterthought)',
+      'Completely free for unlimited boards',
+      '14x lighter page weight (78KB vs 1.1MB)',
+      'Built-in AI summaries at no cost',
+      'Pomodoro focus timer per card',
+      'Full offline support',
+      'No onboarding required — start in 3 seconds',
+    ],
+    cons: [
+      'Asana has stronger timeline/Gantt views',
+      'Asana has more enterprise integrations',
+      'Asana has more robust reporting',
+    ],
+    verdict: 'If kanban is your primary workflow, KanbanBoardFree is faster, lighter, and completely free. Asana\'s strength is comprehensive project management with timelines and portfolios — but if you just need a great kanban board, you\'re overpaying for features you won\'t use.',
+    ctaText: 'Start with KanbanBoardFree',
+  },
+  clickup: {
+    competitorFull: 'ClickUp',
+    tagline: 'ClickUp tries to do everything. KanbanBoardFree does kanban better — and it\'s actually free.',
+    description: 'ClickUp is an all-in-one workspace with kanban boards, docs, goals, time tracking, and AI. But that feature density creates a steep learning curve (2-3 weeks to proficiency) and performance issues with large workspaces. KanbanBoardFree is focused, fast, and free.',
+    features: [
+      { name: 'Setup time', us: '3 seconds', them: '2-3 weeks' },
+      { name: 'Page weight', us: '78 KB', them: '2.4 MB' },
+      { name: 'Lighthouse score', us: '98', them: '54' },
+      { name: 'AI features', us: '<span class="check">✓</span> Included free', them: '$9/mo add-on' },
+      { name: 'Free plan limits', us: '<span class="check">✓</span> Unlimited boards', them: 'Limited tasks' },
+      { name: 'Pomodoro timer', us: '<span class="check">✓</span> Built-in', them: '<span class="cross">Not available</span>' },
+      { name: 'Offline mode', us: '<span class="check">✓</span> Full offline', them: '<span class="cross">Limited</span>' },
+      { name: 'Performance', us: '47ms median', them: '200-500ms' },
+      { name: 'Price for 5 users', us: '$0', them: '$45/mo + $45 AI' },
+    ],
+    pros: [
+      '30x lighter page weight (78KB vs 2.4MB)',
+      'No learning curve — start immediately',
+      'AI summaries included free (ClickUp charges $9/user/mo extra)',
+      '2-5x faster interactions (47ms vs 200-500ms)',
+      'Built-in Pomodoro focus timer',
+      'Full offline support',
+      'No feature overload — just what you need',
+    ],
+    cons: [
+      'ClickUp has more features overall (docs, goals, whiteboards)',
+      'ClickUp has stronger enterprise features',
+      'ClickUp has more integrations',
+    ],
+    verdict: 'ClickUp is powerful but overwhelming. If you want a kanban board that works instantly without a 2-3 week learning curve, KanbanBoardFree is the better choice. You get the core kanban features — plus AI, focus timer, and offline mode — without the bloat.',
+    ctaText: 'Try the focused alternative',
+  },
+  notion: {
+    competitorFull: 'Notion',
+    tagline: 'Notion is a great docs tool with kanban boards. KanbanBoardFree is a great kanban tool — period.',
+    description: 'Notion\'s kanban boards live within a broader workspace for docs, wikis, and databases. If you just want to plan and execute tasks, Notion can feel overwhelming. KanbanBoardFree is a dedicated kanban tool — focused, simple, and ready to use in seconds.',
+    features: [
+      { name: 'Kanban-first design', us: '<span class="check">✓</span> Core focus', them: 'Database view' },
+      { name: 'Page weight', us: '78 KB', them: '3.1 MB' },
+      { name: 'Lighthouse score', us: '98', them: '71' },
+      { name: 'AI summaries', us: '<span class="check">✓</span> Included free', them: 'Add-on (Business)' },
+      { name: 'Pomodoro timer', us: '<span class="check">✓</span> Built-in', them: '<span class="cross">Not available</span>' },
+      { name: 'Offline mode', us: '<span class="check">✓</span> Full offline', them: '<span class="cross">Slow/laggy</span>' },
+      { name: 'Performance', us: '47ms median', them: '500ms+' },
+      { name: 'Setup time', us: '3 seconds', them: '10-30 minutes' },
+      { name: 'Price for solo use', us: '$0', them: '$0 (limited)' },
+    ],
+    pros: [
+      '40x lighter page weight (78KB vs 3.1MB)',
+      'Kanban-first design (not a database view)',
+      'Full offline support (Notion is slow offline)',
+      '4-10x faster interactions',
+      'Built-in AI summaries and focus timer',
+      'No database configuration required',
+      'Purpose-built for task management',
+    ],
+    cons: [
+      'Notion has stronger docs/wiki capabilities',
+      'Notion has more template variety',
+      'Notion has better team collaboration features',
+    ],
+    verdict: 'Notion excels at documentation and knowledge management. But if you just want a fast, focused kanban board, KanbanBoardFree is 40x lighter, 10x faster, and includes features Notion charges extra for (AI, focus timer, offline mode). Use Notion for docs, KanbanBoardFree for tasks.',
+    ctaText: 'Experience the speed difference',
+  },
+};

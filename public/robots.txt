@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app?share=
+
+Sitemap: https://kanbanboardfree.xyz/sitemap-index.xml
+
+Crawl-delay: 1

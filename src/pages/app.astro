@@ -1,0 +1,711 @@
+---
+import Base from '~/layouts/Base.astro';
+import AppTopbar from '~/components/app/AppTopbar.astro';
+import BoardHead from '~/components/app/BoardHead.astro';
+import AppFooter from '~/components/app/AppFooter.astro';
+import '~/styles/global.css';
+import '~/styles/app.css';
+
+const boardTitle = 'My Board';
+const siteName = 'KanbanBoardFree';
+const canonical = 'https://kanbanboardfree.xyz/app';
+const description = 'KanbanBoardFree — the best free kanban board online. Unlimited boards, lists & cards, AI summaries, Pomodoro focus timer, real-time collaboration, public share links. No signup required.';
+---
+
+<Base
+  title={`${boardTitle} | KanbanBoardFree`}
+  description={description}
+  canonical={canonical}
+  bodyClass="app-body"
+>
+
+<div class="app-layout" role="application" aria-label="KanbanBoardFree">
+  <div class="mesh-gradient" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Boards">
+    <div class="sidebar__workspace">
+      <button class="sidebar__ws-btn" id="ws-btn" title="Switch workspace">
+        <span class="sidebar__ws-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </span>
+        <span class="sidebar__ws-label" id="ws-label">My Workspace</span>
+      </button>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Board list">
+      <div class="sidebar__section-label">Boards</div>
+      <div class="sidebar__boards" id="sidebar-boards">
+        <div class="sidebar__empty" id="sidebar-empty" style="display:none">No boards yet</div>
+      </div>
+      <button class="sidebar__new-board" id="btn-new-board" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New board
+      </button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <button class="sidebar__foot-btn" id="sidebar-notif-btn" type="button" aria-label="Notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notifications</span>
+        <span class="sidebar__badge" id="sidebar-notif-badge" style="display:none"></span>
+      </button>
+      <button class="sidebar__foot-btn" id="sidebar-settings-btn" type="button" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-main">
+    <AppTopbar />
+    <BoardHead />
+    <main class="board" id="board" aria-label="Kanban board"></main>
+    <AppFooter />
+  </div>
+
+  <div class="panels" id="panels">
+    <div class="panel panel--notif" id="panel-notif" role="dialog" aria-modal="true" aria-label="Notifications">
+      <div class="panel__head">
+        <h3>Notifications</h3>
+        <button class="panel__close" id="panel-notif-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="panel__body" id="notif-list">
+        <div class="panel__empty">No notifications</div>
+      </div>
+    </div>
+    <div class="panel panel--settings" id="panel-settings" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="panel__head">
+        <h3>Settings</h3>
+        <button class="panel__close" id="panel-settings-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="panel__body">
+        <div class="settings-group">
+          <h4>Board</h4>
+          <label class="field">
+            <span>Board title</span>
+            <input id="setting-board-title" type="text" />
+            <button class="btn btn--sm btn--primary" id="btn-save-board-title">Save</button>
+          </label>
+          <label class="field">
+            <span>Team / workspace</span>
+            <input id="setting-board-team" type="text" />
+            <button class="btn btn--sm btn--primary" id="btn-save-board-team">Save</button>
+          </label>
+        </div>
+        <div class="settings-group">
+          <h4>Workspace</h4>
+          <label class="field">
+            <span>Workspace name</span>
+            <input id="setting-ws-name" type="text" />
+            <button class="btn btn--sm btn--primary" id="btn-save-ws">Rename</button>
+          </label>
+          <label class="field">
+            <span>Manage workspace</span>
+            <button class="btn btn--sm btn--primary" id="btn-manage-ws" type="button">Open Workspace Settings</button>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel--help" id="panel-help" role="dialog" aria-modal="true" aria-label="Help & Guide">
+      <div class="panel__head">
+        <h3>💡 Quick Start & Onboarding</h3>
+        <button class="panel__close" id="panel-help-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="panel__body help-panel-body">
+        <section class="help-section">
+          <h4>🚀 Welcome to STACK Kanban!</h4>
+          <p>STACK is a high-performance, developer-focused Kanban board designed for speed, flexibility, and offline-first capabilities.</p>
+        </section>
+
+        <section class="help-section">
+          <h4>📌 Interactive Features</h4>
+          <ul>
+            <li><strong>Drag &amp; Drop:</strong> Organise cards across columns to track status changes.</li>
+            <li><strong>Card Templates:</strong> Click "+ Add a card" on any lane to create pre-configured task types (e.g. Bug Report, User Story, Ship Announcement) with built-in checklists, covers, and due dates.</li>
+            <li><strong>Focus Mode:</strong> Select any card and press <kbd>F</kbd> to enter a clean distraction-free workspace.</li>
+            <li><strong>Pomodoro Tracker:</strong> Start a Pomodoro work/break timer directly on cards.</li>
+            <li><strong>Command Palette:</strong> Press <kbd>Cmd+K</kbd> or <kbd>Ctrl+K</kbd> to launch search, theme triggers, and other list actions.</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h4>⌨️ Keyboard Shortcuts</h4>
+          <div class="help-shortcuts-grid">
+            <div class="help-shortcut-item"><kbd>?</kbd> Show Shortcuts Modal</div>
+            <div class="help-shortcut-item"><kbd>Esc</kbd> Close Active Modals / Popovers</div>
+            <div class="help-shortcut-item"><kbd>/</kbd> Focus Search Bar</div>
+            <div class="help-shortcut-item"><kbd>F</kbd> Enter Focus Mode</div>
+            <div class="help-shortcut-item"><kbd>Cmd+K</kbd> Open Command Palette</div>
+            <div class="help-shortcut-item"><kbd>Space</kbd> Select Focused Card</div>
+          </div>
+        </section>
+        <section class="help-section" style="margin-top:16px">
+          <h4>🎮 Power Features</h4>
+          <button class="btn btn--primary btn--sm" id="restart-tour-btn" type="button" style="margin-right:8px">🎯 Restart Interactive Tour</button>
+          <button class="btn btn--ghost btn--sm" id="open-stats-btn" type="button">📊 View Dashboard & Stats</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <button class="floating-help-btn" id="floating-help-btn" type="button" aria-label="Open Guide">
+    <span>💡</span> Guide
+  </button>
+  <button class="floating-stats-btn" id="floating-stats-btn" type="button" aria-label="Dashboard & Stats" title="Dashboard & Stats">
+    <span>📊</span>
+  </button>
+
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<dialog class="modal-overlay" id="new-board-modal" aria-modal="true" aria-label="Create new board">
+  <div class="modal-card">
+    <h3>Create a new board</h3>
+    <label class="field">
+      <span>Board title</span>
+      <input id="new-board-title" type="text" placeholder="e.g. Product Roadmap" />
+    </label>
+    <label class="field">
+      <span>Team name</span>
+      <input id="new-board-team" type="text" placeholder="e.g. Acme Inc." />
+    </label>
+    <div class="modal-card__actions">
+      <button class="btn btn--primary" id="btn-create-board">Create board</button>
+      <button class="btn btn--ghost" id="btn-cancel-board">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Keyboard Shortcuts Help Modal -->
+<div class="shortcuts-overlay" id="shortcuts-modal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" style="display:none">
+  <div class="shortcuts-backdrop" id="shortcuts-backdrop"></div>
+  <div class="shortcuts-panel">
+    <div class="shortcuts-head">
+      <h3>Keyboard Shortcuts</h3>
+      <button class="shortcuts-close" id="shortcuts-close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-body">
+      <div class="shortcuts-section">
+        <h4>Navigation</h4>
+        <div class="shortcut-row"><kbd>?</kbd><span>Show keyboard shortcuts</span></div>
+        <div class="shortcut-row"><kbd>Cmd+K</kbd><span>Open command palette</span></div>
+        <div class="shortcut-row"><kbd>/</kbd><span>Focus search</span></div>
+        <div class="shortcut-row"><kbd>Esc</kbd><span>Close panel / modal</span></div>
+      </div>
+      <div class="shortcuts-section">
+        <h4>Cards</h4>
+        <div class="shortcut-row"><kbd>N</kbd><span>New card</span></div>
+        <div class="shortcut-row"><kbd>L</kbd><span>New list</span></div>
+        <div class="shortcut-row"><kbd>J</kbd><span>Next card</span></div>
+        <div class="shortcut-row"><kbd>K</kbd><span>Previous card</span></div>
+        <div class="shortcut-row"><kbd>Enter</kbd><span>Open card</span></div>
+        <div class="shortcut-row"><kbd>Delete</kbd><span>Delete card</span></div>
+      </div>
+      <div class="shortcuts-section">
+        <h4>Actions</h4>
+        <div class="shortcut-row"><kbd>F</kbd><span>Focus mode</span></div>
+        <div class="shortcut-row"><kbd>S</kbd><span>Share board</span></div>
+        <div class="shortcut-row"><kbd>E</kbd><span>Export board</span></div>
+        <div class="shortcut-row"><kbd>T</kbd><span>Toggle theme</span></div>
+      </div>
+      <div class="shortcuts-section">
+        <h4>Selection</h4>
+        <div class="shortcut-row"><kbd>Space</kbd><span>Select / deselect card</span></div>
+        <div class="shortcut-row"><kbd>Shift+Click</kbd><span>Select range</span></div>
+        <div class="shortcut-row"><kbd>Ctrl+A</kbd><span>Select all cards</span></div>
+        <div class="shortcut-row"><kbd>Escape</kbd><span>Clear selection</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div class="context-menu" id="context-menu" style="display:none">
+  <button class="context-menu__item" data-ctx="open">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    Open card
+  </button>
+  <button class="context-menu__item" data-ctx="edit">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Edit title
+  </button>
+  <button class="context-menu__item" data-ctx="duplicate">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    Duplicate
+  </button>
+  <div class="context-menu__sep"></div>
+  <div class="context-menu__item context-menu__item--group">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+    Priority
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+  <div class="context-menu__item context-menu__item--group">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Assign to...
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+  <button class="context-menu__item" data-ctx="move">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+    Move to list...
+  </button>
+  <div class="context-menu__sep"></div>
+  <button class="context-menu__item context-menu__item--danger" data-ctx="delete">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    Delete
+  </button>
+</div>
+
+<script>
+  (function() {
+    const boardsEl = document.getElementById('sidebar-boards');
+    const emptyEl = document.getElementById('sidebar-empty');
+    const wsLabel = document.getElementById('ws-label');
+    const btnNew = document.getElementById('btn-new-board');
+    const notifBadge = document.getElementById('sidebar-notif-badge');
+    const panelNotif = document.getElementById('panel-notif');
+    const panelSettings = document.getElementById('panel-settings');
+    const panelHelp = document.getElementById('panel-help');
+    const notifList = document.getElementById('notif-list');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const hamburger = document.getElementById('hamburger-btn');
+
+    function toggleSidebar(open) {
+      if (!sidebar || !backdrop) return;
+      const isOpen = open !== undefined ? open : !sidebar.classList.contains('is-open');
+      sidebar.classList.toggle('is-open', isOpen);
+      backdrop.classList.toggle('is-open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    if (hamburger) hamburger.addEventListener('click', () => toggleSidebar());
+    if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+    let currentBoardId = null;
+
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function timeAgo(ts) {
+      const d = Date.now() - ts;
+      const m = Math.floor(d / 60000);
+      if (m < 1) return 'just now';
+      if (m < 60) return m + 'm ago';
+      const h = Math.floor(m / 60);
+      if (h < 24) return h + 'h ago';
+      return Math.floor(h / 24) + 'd ago';
+    }
+
+    function renderSidebar() {
+      if (!boardsEl) return;
+      // Sync currentBoardId from localStorage
+      currentBoardId = localStorage.getItem('stack.current_board_id');
+
+      const saved = localStorage.getItem('stack.boards');
+      const boards = saved ? JSON.parse(saved) : [];
+      boardsEl.innerHTML = '';
+      if (boards.length === 0 && emptyEl) emptyEl.style.display = '';
+      else if (emptyEl) emptyEl.style.display = 'none';
+
+      boards.forEach(b => {
+        const a = document.createElement('a');
+        a.className = 'sidebar__board' + (b.id === currentBoardId ? ' is-active' : '');
+        a.href = '#';
+        a.innerHTML = '<span class="sidebar__board-dot" style="background:' + esc(b.color || '#6c5ce7') + '"></span><span>' + esc(b.title) + '</span>';
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (b.id === currentBoardId) return; // Already selected
+          currentBoardId = b.id;
+          localStorage.setItem('stack.current_board_id', b.id);
+          toggleSidebar(false);
+          // Reload the page so state.load() fetches the new board from the API
+          location.reload();
+        });
+        boardsEl.appendChild(a);
+      });
+
+      try {
+        const wsName = localStorage.getItem('stack.workspace_name') || 'My Workspace';
+        wsLabel.textContent = wsName;
+      } catch {}
+    }
+
+    renderSidebar();
+
+    // New board button
+    btnNew.addEventListener('click', () => {
+      const modal = document.getElementById('new-board-modal');
+      if (modal) { modal.showModal(); document.getElementById('new-board-title').focus(); }
+    });
+
+    document.getElementById('btn-cancel-board').addEventListener('click', () => {
+      document.getElementById('new-board-modal').close();
+    });
+
+    document.getElementById('btn-create-board').addEventListener('click', async () => {
+      const title = document.getElementById('new-board-title').value.trim();
+      if (!title) { window.STACK.toast('Board title is required', 'error'); return; }
+      const team = document.getElementById('new-board-team').value.trim() || '';
+      const token = localStorage.getItem('stack.api_token');
+      const workspaceId = localStorage.getItem('stack.workspace_id');
+
+      if (token && workspaceId) {
+        try {
+          const API_BASE = import.meta.env.DEV ? 'http://localhost:8787/api' : 'https://kanban-api.kanbanboardfree.xyz/api';
+          const res = await fetch(`${API_BASE}/boards`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({ workspace_id: workspaceId, title, team }),
+          });
+          if (!res.ok) throw new Error('Failed to create board');
+          const data = await res.json();
+          const boardId = data.board.id;
+          const color = ['#c43d12', '#1f2a4a', '#4a6932', '#a87b0a', '#6b3a1a', '#7928ca'][Math.floor(Math.random() * 6)];
+          const saved = JSON.parse(localStorage.getItem('stack.boards') || '[]');
+          saved.push({ id: boardId, title, team, color });
+          localStorage.setItem('stack.boards', JSON.stringify(saved));
+          localStorage.setItem('stack.current_board_id', boardId);
+          currentBoardId = boardId;
+          document.getElementById('new-board-modal').close();
+          window.STACK.toast('Board created!', 'success');
+          location.reload();
+        } catch (e) {
+          window.STACK.toast('Failed to create board on server', 'error');
+        }
+      } else {
+        const id = 'b_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        const color = ['#c43d12', '#1f2a4a', '#4a6932', '#a87b0a', '#6b3a1a', '#7928ca'][Math.floor(Math.random() * 6)];
+        const saved = JSON.parse(localStorage.getItem('stack.boards') || '[]');
+        saved.push({ id, title, team, color });
+        localStorage.setItem('stack.boards', JSON.stringify(saved));
+        localStorage.setItem('stack.current_board_id', id);
+        currentBoardId = id;
+        document.getElementById('new-board-modal').close();
+        window.STACK.toast('Board created!', 'success');
+        renderSidebar();
+        window.STACK.reset();
+      }
+    });
+
+    // Re-render sidebar when auth loads boards from the API
+    document.addEventListener('auth:boards-loaded', () => {
+      currentBoardId = localStorage.getItem('stack.current_board_id');
+      renderSidebar();
+    });
+
+    // Notifications panel
+    function renderNotifs() {
+      const all = JSON.parse(localStorage.getItem('stack.notifs') || '[]');
+      notifList.innerHTML = '';
+      if (all.length === 0) {
+        notifList.innerHTML = '<div class="panel__empty">No notifications yet</div>';
+        notifBadge.style.display = 'none';
+        return;
+      }
+      const unread = all.filter(n => !n.read).length;
+      if (unread > 0) {
+        notifBadge.textContent = unread > 99 ? '99+' : String(unread);
+        notifBadge.style.display = '';
+      } else {
+        notifBadge.style.display = 'none';
+      }
+      all.slice(0, 50).forEach(n => {
+        const row = document.createElement('div');
+        row.className = 'notif-row' + (n.read ? '' : ' is-unread');
+        row.innerHTML = '<div class="notif-row__body"><div>' + esc(n.text) + '</div><div class="notif-row__time">' + timeAgo(n.time) + '</div></div>';
+        if (!n.read) {
+          row.addEventListener('click', () => {
+            n.read = true;
+            localStorage.setItem('stack.notifs', JSON.stringify(all));
+            row.classList.remove('is-unread');
+            renderNotifs();
+          });
+        }
+        notifList.appendChild(row);
+      });
+    }
+
+    document.getElementById('sidebar-notif-btn').addEventListener('click', () => {
+      const isOpen = panelNotif.classList.contains('is-open');
+      panelNotif.classList.toggle('is-open');
+      if (!isOpen) renderNotifs();
+    });
+    document.getElementById('panel-notif-close').addEventListener('click', () => {
+      panelNotif.classList.remove('is-open');
+    });
+
+    // Settings panel
+    document.getElementById('sidebar-settings-btn').addEventListener('click', () => {
+      const isOpen = panelSettings.classList.contains('is-open');
+      panelSettings.classList.toggle('is-open');
+      if (!isOpen) {
+        const title = localStorage.getItem('stack.board_title') || 'Getting Started';
+        const team = localStorage.getItem('stack.board_team') || 'Personal';
+        const wsName = localStorage.getItem('stack.workspace_name') || 'My Workspace';
+        document.getElementById('setting-board-title').value = title;
+        document.getElementById('setting-board-team').value = team;
+        document.getElementById('setting-ws-name').value = wsName;
+      }
+    });
+    document.getElementById('panel-settings-close').addEventListener('click', () => {
+      panelSettings.classList.remove('is-open');
+    });
+
+    // Help panel toggles
+    const floatingHelpBtn = document.getElementById('floating-help-btn');
+    if (floatingHelpBtn) {
+      floatingHelpBtn.addEventListener('click', () => {
+        if (panelHelp) panelHelp.classList.toggle('is-open');
+      });
+    }
+
+    // Stats dashboard button
+    const floatingStatsBtn = document.getElementById('floating-stats-btn');
+    if (floatingStatsBtn) {
+      floatingStatsBtn.addEventListener('click', () => {
+        window.STACK.stats.open();
+      });
+    }
+    // Also bind footer "? Help" link
+    const footShortcuts = document.querySelectorAll('.foot-shortcut');
+    footShortcuts.forEach(el => {
+      if (el.textContent && el.textContent.includes('Help')) {
+        (el as HTMLElement).style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+          if (panelHelp) panelHelp.classList.toggle('is-open');
+        });
+      }
+    });
+    const panelHelpClose = document.getElementById('panel-help-close');
+    if (panelHelpClose) {
+      panelHelpClose.addEventListener('click', () => {
+        if (panelHelp) panelHelp.classList.remove('is-open');
+      });
+    }
+
+    // Restart tour and stats buttons in help panel
+    const restartTourBtn = document.getElementById('restart-tour-btn');
+    if (restartTourBtn) {
+      restartTourBtn.addEventListener('click', () => {
+        if (panelHelp) panelHelp.classList.remove('is-open');
+        window.STACK.onboarding.start();
+      });
+    }
+    const openStatsBtn = document.getElementById('open-stats-btn');
+    if (openStatsBtn) {
+      openStatsBtn.addEventListener('click', () => {
+        if (panelHelp) panelHelp.classList.remove('is-open');
+        window.STACK.stats.open();
+      });
+    }
+
+    document.getElementById('btn-save-board-title').addEventListener('click', () => {
+      const v = document.getElementById('setting-board-title').value.trim();
+      if (v) localStorage.setItem('stack.board_title', v);
+      window.STACK.toast('Board title saved', 'success');
+    });
+    document.getElementById('btn-save-board-team').addEventListener('click', () => {
+      const v = document.getElementById('setting-board-team').value.trim();
+      if (v) localStorage.setItem('stack.board_team', v);
+      window.STACK.toast('Team name saved', 'success');
+    });
+    document.getElementById('btn-save-ws').addEventListener('click', () => {
+      const v = document.getElementById('setting-ws-name').value.trim();
+      if (v) {
+        localStorage.setItem('stack.workspace_name', v);
+        wsLabel.textContent = v;
+      }
+      window.STACK.toast('Workspace renamed', 'success');
+    });
+    document.getElementById('btn-manage-ws').addEventListener('click', () => {
+      panelSettings.classList.remove('is-open');
+      if (window.STACK.admin) window.STACK.admin.open();
+    });
+
+    // Consolidated keyboard handler
+    document.addEventListener('keydown', (e) => {
+      // Cmd+K for search
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const input = document.getElementById('search');
+        if (input) input.focus();
+      }
+      // Escape to close everything
+      if (e.key === 'Escape') {
+        toggleSidebar(false);
+        panelNotif.classList.remove('is-open');
+        panelSettings.classList.remove('is-open');
+        if (panelHelp) panelHelp.classList.remove('is-open');
+        closeShortcuts();
+        ctxMenu.style.display = 'none';
+        if (selectedCards.size > 0) clearSelection();
+      }
+      // ? key for shortcuts (only when not in input)
+      if (e.key === '?' && !e.target.closest('input, textarea, [contenteditable]')) {
+        e.preventDefault();
+        openShortcuts();
+      }
+      // Ctrl+A for select all
+      if ((e.metaKey || e.ctrlKey) && e.key === 'a' && !e.target.closest('input, textarea, [contenteditable]')) {
+        e.preventDefault();
+        document.querySelectorAll('.card').forEach(c => {
+          selectedCards.add(c.dataset.cardId);
+          c.classList.add('is-selected');
+        });
+        createSelectionBar();
+        updateSelectionBar();
+      }
+      // Space for card selection
+      if (e.key === ' ' && !e.target.closest('input, textarea, [contenteditable]')) {
+        const focused = document.activeElement.closest('.card');
+        if (focused) {
+          e.preventDefault();
+          createSelectionBar();
+          if (selectedCards.has(focused.dataset.cardId)) {
+            selectedCards.delete(focused.dataset.cardId);
+            focused.classList.remove('is-selected');
+          } else {
+            selectedCards.add(focused.dataset.cardId);
+            focused.classList.add('is-selected');
+          }
+          updateSelectionBar();
+        }
+      }
+    });
+
+    // Close panels on outside click
+    document.addEventListener('click', (e) => {
+      if (panelNotif.classList.contains('is-open') && !panelNotif.contains(e.target) && !document.getElementById('sidebar-notif-btn').contains(e.target)) {
+        panelNotif.classList.remove('is-open');
+      }
+      if (panelSettings.classList.contains('is-open') && !panelSettings.contains(e.target) && !document.getElementById('sidebar-settings-btn').contains(e.target)) {
+        panelSettings.classList.remove('is-open');
+      }
+      if (panelHelp && panelHelp.classList.contains('is-open') && !panelHelp.contains(e.target) && !document.getElementById('floating-help-btn').contains(e.target) && !(e.target as Element).closest('.foot-shortcut')) {
+        panelHelp.classList.remove('is-open');
+      }
+      // Close context menu on outside click
+      const ctxMenu = document.getElementById('context-menu');
+      if (ctxMenu && ctxMenu.style.display !== 'none' && !ctxMenu.contains(e.target)) {
+        ctxMenu.style.display = 'none';
+      }
+    });
+
+    // Keyboard shortcuts modal
+    const shortcutsModal = document.getElementById('shortcuts-modal');
+    const shortcutsBackdrop = document.getElementById('shortcuts-backdrop');
+    const shortcutsClose = document.getElementById('shortcuts-close');
+
+    function openShortcuts() {
+      shortcutsModal.style.display = 'flex';
+    }
+    function closeShortcuts() {
+      shortcutsModal.style.display = 'none';
+    }
+
+    shortcutsBackdrop.addEventListener('click', closeShortcuts);
+    shortcutsClose.addEventListener('click', closeShortcuts);
+
+    // Context menu on cards
+    const ctxMenu = document.getElementById('context-menu');
+    let ctxCardId = null;
+
+    document.addEventListener('contextmenu', (e) => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      e.preventDefault();
+      ctxCardId = card.dataset.cardId;
+      ctxMenu.style.display = 'block';
+      // Position menu
+      const x = Math.min(e.clientX, window.innerWidth - 220);
+      const y = Math.min(e.clientY, window.innerHeight - 280);
+      ctxMenu.style.left = x + 'px';
+      ctxMenu.style.top = y + 'px';
+    });
+
+    ctxMenu.addEventListener('click', (e) => {
+      const item = e.target.closest('.context-menu__item');
+      if (!item) return;
+      const action = item.dataset.ctx;
+      ctxMenu.style.display = 'none';
+      if (!ctxCardId) return;
+      // Dispatch custom event for board.ts to handle
+      document.dispatchEvent(new CustomEvent('card:context', { detail: { id: ctxCardId, action } }));
+      ctxCardId = null;
+    });
+
+    // Bulk selection state
+    let selectionMode = false;
+    let selectedCards = new Set();
+    let selectionBar = null;
+
+    function createSelectionBar() {
+      if (selectionBar) return;
+      selectionBar = document.createElement('div');
+      selectionBar.className = 'selection-bar';
+      selectionBar.innerHTML = '<span class="selection-bar__count">0 selected</span><div class="selection-bar__actions"><button class="selection-bar__btn" data-sel="move">Move</button><button class="selection-bar__btn" data-sel="label">Add label</button><button class="selection-bar__btn selection-bar__btn--danger" data-sel="delete">Delete</button><button class="selection-bar__btn" data-sel="cancel">Cancel</button></div>';
+      document.body.appendChild(selectionBar);
+      selectionBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.selection-bar__btn');
+        if (!btn) return;
+        const action = btn.dataset.sel;
+        if (action === 'cancel') clearSelection();
+        else if (action === 'delete') {
+          document.dispatchEvent(new CustomEvent('cards:bulk-delete', { detail: { ids: [...selectedCards] } }));
+          clearSelection();
+        }
+        else document.dispatchEvent(new CustomEvent('cards:bulk-' + action, { detail: { ids: [...selectedCards] } }));
+      });
+    }
+
+    function updateSelectionBar() {
+      if (!selectionBar) return;
+      const count = selectedCards.size;
+      selectionBar.querySelector('.selection-bar__count').textContent = count + ' selected';
+      selectionBar.style.display = count > 0 ? 'flex' : 'none';
+    }
+
+    function clearSelection() {
+      selectedCards.clear();
+      document.querySelectorAll('.card.is-selected').forEach(c => c.classList.remove('is-selected'));
+      if (selectionBar) selectionBar.style.display = 'none';
+    }
+
+    // Shift+click for range select on cards
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      if (e.shiftKey) {
+        e.preventDefault();
+        createSelectionBar();
+        if (selectedCards.has(card.dataset.cardId)) {
+          selectedCards.delete(card.dataset.cardId);
+          card.classList.remove('is-selected');
+        } else {
+          selectedCards.add(card.dataset.cardId);
+          card.classList.add('is-selected');
+        }
+        updateSelectionBar();
+      }
+    });
+  })();
+</script>
+
+<script>
+  import '~/scripts/main';
+</script>
+
+<slot name="head" />
+
+</Base>

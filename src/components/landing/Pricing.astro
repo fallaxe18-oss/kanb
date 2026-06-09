@@ -1,0 +1,58 @@
+---
+const tiers = [
+  {
+    name: 'Free Forever', price: '$0', period: '/forever',
+    blurb: 'Everything you need to manage projects. No time limits, no feature gates.',
+    features: [
+      'Unlimited personal boards', 'Unlimited cards & lists', 'Up to 5 collaborators',
+      'Offline mode', 'Public share links', 'AI card summaries', 'Pomodoro timer',
+      'Focus mode', 'Community templates',
+    ],
+    cta: 'Start for free', href: '/app',
+  },
+  {
+    name: 'Pro', price: '$8', period: '/seat/mo', featured: true,
+    blurb: 'For teams that need more power, more seats, and priority support.',
+    features: [
+      'Everything in Free', 'Unlimited collaborators', 'Time tracking & heatmap',
+      'Card-level analytics', 'Custom card fields', 'Priority support',
+      'AI smart suggestions', 'Export & reports',
+    ],
+    cta: 'Start 14-day trial', href: '/app',
+  },
+  {
+    name: 'Team', price: '$16', period: '/seat/mo',
+    blurb: 'For organizations that need enterprise-grade security & admin control.',
+    features: [
+      'Everything in Pro', 'SAML SSO & SCIM', 'Audit logs',
+      'Data residency (EU/US)', 'Dedicated success manager', '99.99% uptime SLA',
+      'Custom branding', 'API access',
+    ],
+    cta: 'Talk to sales', href: 'mailto:hello@kanbanboardfree.xyz',
+  },
+];
+---
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="section__head" style="text-align:center;">
+    <p class="section__label">Simple pricing</p>
+    <h2 id="pricing-title" class="section__title">Free for life. Fair when you grow.</h2>
+    <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+      No tricks, no hidden fees, no contact sales for basic info.
+      Free forever for personal use. Upgrade only when your team needs more.
+    </p>
+  </div>
+
+  <div class="pricing-grid">
+    {tiers.map((t) => (
+      <article class={`pricing-card ${t.featured ? 'pricing-card--featured' : ''}`}>
+        <h3 class="pricing-card__name">{t.name}</h3>
+        <p class="pricing-card__price">{t.price}<small>{t.period}</small></p>
+        <p class="pricing-card__blurb">{t.blurb}</p>
+        <ul class="pricing-card__features">
+          {t.features.map((f) => <li class="pricing-card__feature">{f}</li>)}
+        </ul>
+        <a href={t.href} class="btn-pill btn-pill--primary" style="width:100%;text-align:center;">{t.cta}</a>
+      </article>
+    ))}
+  </div>
+</section>

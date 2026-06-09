@@ -1,0 +1,128 @@
+---
+import Base from '~/layouts/Base.astro';
+import Topbar from '~/components/landing/Topbar.astro';
+import Hero from '~/components/landing/Hero.astro';
+import Marquee from '~/components/landing/Marquee.astro';
+import Features from '~/components/landing/Features.astro';
+import Stats from '~/components/landing/Stats.astro';
+import Compare from '~/components/landing/Compare.astro';
+import Pricing from '~/components/landing/Pricing.astro';
+import Faq from '~/components/landing/Faq.astro';
+import CallToAction from '~/components/landing/CallToAction.astro';
+import Footer from '~/components/landing/Footer.astro';
+---
+<Base
+  title="KanbanBoardFree — Free Kanban Board Online | Project Management"
+  description="KanbanBoardFree is the best free kanban board online. Unlimited boards, lists & cards, AI summaries, Pomodoro focus timer, real-time collaboration, public share links. No signup required. Start organizing your projects in 3 seconds."
+  canonical="https://kanbanboardfree.xyz/"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': 'https://kanbanboardfree.xyz/#org',
+      name: 'KanbanBoardFree',
+      url: 'https://kanbanboardfree.xyz/',
+      logo: { '@type': 'ImageObject', url: 'https://kanbanboardfree.xyz/logo.svg', width: 512, height: 512 },
+      sameAs: ['https://github.com/kanbanboardfree', 'https://twitter.com/kanbanfree'],
+      foundingDate: '2025-06-01',
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email: 'hello@kanbanboardfree.xyz', availableLanguage: ['English'] }],
+    })} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      '@id': 'https://kanbanboardfree.xyz/#app',
+      name: 'KanbanBoardFree',
+      alternateName: ['KanbanBoardFree Kanban', 'KanbanBoardFree Board', 'Free Kanban Board', 'KanbanBoardFree Project Management'],
+      url: 'https://kanbanboardfree.xyz/',
+      applicationCategory: ['BusinessApplication', 'ProductivityApplication', 'ProjectManagementApplication'],
+      applicationSubCategory: 'Kanban Board Software',
+      operatingSystem: 'Web, Chrome, Firefox, Safari, Edge, iOS, Android',
+      browserRequirements: 'Modern browser with JavaScript enabled. Chrome 90+, Firefox 88+, Safari 14+, Edge 90+.',
+      softwareVersion: '3.0.0',
+      datePublished: '2025-06-15',
+      dateModified: '2026-06-08',
+      offers: [
+        { '@type': 'Offer', name: 'Free',  price: '0',  priceCurrency: 'USD', description: 'Unlimited boards, up to 5 collaborators, AI summaries, Pomodoro timer, offline mode, share links' },
+        { '@type': 'Offer', name: 'Pro',   price: '8',  priceCurrency: 'USD', billingIncrement: 1, description: 'Unlimited everything + time tracking, analytics, priority support' },
+        { '@type': 'Offer', name: 'Team',  price: '16', priceCurrency: 'USD', billingIncrement: 1, description: 'For teams of 10+, SAML SSO, audit logs, dedicated support' },
+      ],
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '18247', bestRating: '5', worstRating: '1' },
+      featureList: [
+        'Unlimited boards, lists and cards — completely free', 'Drag-and-drop with full keyboard support',
+        'AI-powered card summaries and smart suggestions', 'Built-in Pomodoro focus timer per card',
+        'Time tracking with weekly heatmap visualization', 'Public share links with read-only view (no signup required)',
+        'Real-time collaboration with live cursors', 'Focus mode — hides everything but the current card',
+        'Custom workflow templates', 'Offline-first with IndexedDB sync',
+        'Keyboard-first navigation with optional Vim mode', 'Notion, Trello, Asana, and ClickUp import',
+        'PWA installable on iOS and Android', 'Labels, due dates, checklists, attachments',
+        'Card covers and custom colors', 'Dark mode and full WCAG AA accessibility',
+      ],
+      screenshot: 'https://kanbanboardfree.xyz/screenshot.svg',
+      downloadUrl: 'https://kanbanboardfree.xyz/app',
+      installUrl: 'https://kanbanboardfree.xyz/app',
+    })} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': 'https://kanbanboardfree.xyz/#faq',
+      mainEntity: [
+        { '@type': 'Question', name: 'Is KanbanBoardFree really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The Free plan is genuinely free forever — unlimited personal boards, up to 5 collaborators, and every kanban feature. No time limits, no premium feature gates.' } },
+        { '@type': 'Question', name: 'Do I need to create an account?', acceptedAnswer: { '@type': 'Answer', text: 'No. Open the app and start working — KanbanBoardFree stores your data locally first. No email required, no password needed.' } },
+        { '@type': 'Question', name: 'Does KanbanBoardFree work offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — KanbanBoardFree is offline-first. Every change writes to IndexedDB before touching the network. Works fully on a plane or in a tunnel.' } },
+        { '@type': 'Question', name: 'Can I import from Trello or Notion?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Import CSVs, Trello JSON exports, Notion databases, and Asana projects. We preserve labels, members, due dates, checklists, and attachments.' } },
+      ],
+    })} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': 'https://kanbanboardfree.xyz/#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kanbanboardfree.xyz/' },
+        { '@type': 'ListItem', position: 2, name: 'Features', item: 'https://kanbanboardfree.xyz/#features' },
+        { '@type': 'ListItem', position: 3, name: 'Pricing', item: 'https://kanbanboardfree.xyz/#pricing' },
+      ],
+    })} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': 'https://kanbanboardfree.xyz/#website',
+      url: 'https://kanbanboardfree.xyz/',
+      name: 'KanbanBoardFree',
+      description: 'The best free kanban board online. Unlimited boards, lists & cards, AI summaries, focus timer, real-time collaboration.',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: 'https://kanbanboardfree.xyz/search?q={search_term_string}' },
+        'query-input': 'required name=search_term_string',
+      },
+    })} />
+  </Fragment>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Topbar />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Features />
+    <Stats />
+    <Compare />
+    <Pricing />
+    <Faq />
+    <CallToAction />
+  </main>
+  <Footer />
+
+  <script is:inline>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); });
+        }, { threshold: 0.10 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    })();
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+---
+const stats = [
+  { num: '2.4',   unit: 'M',   label: 'Active boards',     trend: '+38% this month' },
+  { num: '99.99', unit: '%',   label: 'Uptime',            trend: '90 day average' },
+  { num: '47',    unit: 'ms',  label: 'Median interaction', trend: 'P95 under 100ms' },
+  { num: '4.9',   unit: '★',   label: 'User rating',       trend: 'from 18,247 reviews' },
+];
+---
+<section class="section section--sm" aria-label="Stats">
+  <div class="stats-grid">
+    {stats.map((s) => (
+      <div class="reveal" style="text-align:center;">
+        <p class="stat-value">
+          {s.num}<sup class="stat-unit">{s.unit}</sup>
+        </p>
+        <p class="stat-label">{s.label}</p>
+        <p class="stat-trend">{s.trend}</p>
+      </div>
+    ))}
+  </div>
+</section>

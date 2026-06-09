@@ -1,0 +1,199 @@
+---
+import Base from '~/layouts/Base.astro';
+import Topbar from '~/components/landing/Topbar.astro';
+import Footer from '~/components/landing/Footer.astro';
+import { comparisons } from '~/data/comparisons';
+
+export async function getStaticPaths() {
+  return Object.keys(comparisons).map((slug) => ({
+    params: { slug },
+    props: { slug, ...comparisons[slug] },
+  }));
+}
+
+const { slug, competitorFull, tagline, description, features, pros, cons, verdict, ctaText } = Astro.props;
+---
+
+<Base
+  title={`KanbanBoardFree vs ${competitorFull} — 2026 Comparison`}
+  description={`Compare KanbanBoardFree vs ${competitorFull}: features, pricing, performance, and free plan limits. See why teams are switching.`}
+  canonical={`https://kanbanboardfree.xyz/compare/${slug}`}
+>
+  <Topbar />
+
+  <section class="section" style="padding-top:var(--spacing-5xl);">
+    <div class="section__head" style="text-align:center;">
+      <p class="section__label">Comparison</p>
+      <h1 class="section__title">KanbanBoardFree vs {competitorFull}</h1>
+      <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+        {tagline}
+      </p>
+    </div>
+
+    <div class="compare-detail">
+      <div class="compare-detail__intro reveal">
+        <p>{description}</p>
+      </div>
+
+      <div class="compare-detail__table-wrap reveal">
+        <table class="compare compare--detail">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>KanbanBoardFree</th>
+              <th>{competitorFull}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {features.map((f) => (
+              <tr>
+                <td>{f.name}</td>
+                <td class="col-us" set:html={f.us}></td>
+                <td set:html={f.them}></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-detail__grid">
+        <div class="compare-detail__pros reveal">
+          <h3>Why KanbanBoardFree wins</h3>
+          <ul>
+            {pros.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+        <div class="compare-detail__cons reveal">
+          <h3>Where {competitorFull} is better</h3>
+          <ul>
+            {cons.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="compare-detail__verdict reveal">
+        <h3>The verdict</h3>
+        <p>{verdict}</p>
+        <div class="compare-detail__cta">
+          <a href="/app" class="btn-pill btn-pill--primary">
+            {ctaText}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <script is:inline>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); });
+        }, { threshold: 0.10 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .compare-detail { max-width: 900px; margin: 0 auto; }
+  .compare-detail__intro {
+    font-size: 1.125rem;
+    color: var(--color-body);
+    line-height: 1.65;
+    margin-bottom: var(--spacing-3xl);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .compare-detail__table-wrap {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-level-2);
+    overflow-x: auto;
+    margin-bottom: var(--spacing-3xl);
+  }
+  .compare-detail__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-3xl);
+  }
+  @media (min-width: 768px) {
+    .compare-detail__grid { grid-template-columns: 1fr 1fr; }
+  }
+  .compare-detail__pros, .compare-detail__cons {
+    background: var(--color-canvas);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-level-2);
+  }
+  .compare-detail__pros h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-cyan-deep);
+    margin-bottom: var(--spacing-md);
+  }
+  .compare-detail__cons h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-body);
+    margin-bottom: var(--spacing-md);
+  }
+  .compare-detail__pros ul, .compare-detail__cons ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  .compare-detail__pros li, .compare-detail__cons li {
+    font-size: 0.875rem;
+    color: var(--color-body);
+    line-height: 1.5;
+    padding-left: var(--spacing-md);
+    position: relative;
+  }
+  .compare-detail__pros li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-cyan-deep);
+    font-weight: 600;
+  }
+  .compare-detail__cons li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--color-mute);
+  }
+  .compare-detail__verdict {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-level-3);
+    text-align: center;
+  }
+  .compare-detail__verdict h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-md);
+  }
+  .compare-detail__verdict p {
+    font-size: 1rem;
+    color: var(--color-body);
+    line-height: 1.65;
+    max-width: 600px;
+    margin: 0 auto var(--spacing-xl);
+  }
+  .compare-detail__cta { display: flex; justify-content: center; }
+</style>

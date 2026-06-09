@@ -1,0 +1,62 @@
+---
+---
+<div class="boardhead" id="boardhead">
+  <div class="boardhead__left">
+    <h1 class="boardhead__title" id="board-title" tabindex="0" spellcheck="false">
+      <span id="board-title-text">My Board</span>
+    </h1>
+    <div class="boardhead__meta">
+      <span class="boardhead__meta-item" id="list-count">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="13" y="3" width="7" height="12" rx="1.5"/></svg>
+        3 lists
+      </span>
+      <span class="boardhead__meta-item" id="card-count">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        0 cards
+      </span>
+      <span class="boardhead__meta-item" id="due-count">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        No due dates
+      </span>
+    </div>
+  </div>
+  
+  <div class="boardhead__right">
+    <div class="boardhead__filters" role="toolbar" aria-label="Filters">
+      <button class="boardhead__filter is-active" data-filter="all">
+        All
+        <span class="filter-count" data-filter-count="all">0</span>
+      </button>
+      <button class="boardhead__filter" data-filter="assigned">
+        My cards
+        <span class="filter-count" data-filter-count="assigned">0</span>
+      </button>
+      <button class="boardhead__filter" data-filter="due">
+        Due soon
+        <span class="filter-count" data-filter-count="due">0</span>
+      </button>
+      <button class="boardhead__filter" data-filter="label">
+        <span class="filter-dot" style="background:var(--color-error)"></span>
+        Priority
+      </button>
+    </div>
+
+    <div class="boardhead__saved-views" id="saved-views">
+      <button class="boardhead__save-view" id="save-view-btn" title="Save current view">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      </button>
+    </div>
+    
+    <div class="boardhead__view-toggle">
+      <button class="view-btn is-active" data-view="board" title="Board view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>
+      </button>
+      <button class="view-btn" data-view="list" title="List view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+      <button class="view-btn" data-view="calendar" title="Calendar view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </button>
+    </div>
+  </div>
+</div>

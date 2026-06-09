@@ -1,0 +1,23 @@
+---
+const items = [
+  { text: 'No per-seat pricing' },
+  { text: 'Better than Trello', accent: true },
+  { text: 'Faster than ClickUp' },
+  { text: 'Calmer than Asana' },
+  { text: 'Free-er than Notion' },
+  { text: 'Lighter than Monday' },
+  { text: 'Private by design' },
+  { text: 'No AI upsells', accent: true },
+  { text: 'Offline first' },
+  { text: 'Keyboard-first' },
+];
+---
+<div class="marquee" aria-label="Why teams choose KanbanBoardFree" role="marquee">
+  <div class="marquee__track">
+    {[...items, ...items].map((i) => (
+      <span class={`marquee__item ${i.accent ? 'marquee__item--accent' : ''}`}>
+        {i.accent ? <em>{i.text}</em> : i.text}
+      </span>
+    ))}
+  </div>
+</div>

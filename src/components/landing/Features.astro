@@ -1,0 +1,89 @@
+---
+const features = [
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="13" y="3" width="7" height="12" rx="1.5"/></svg>`,
+    title: 'Unlimited boards, lists & cards.',
+    desc: 'Create as many boards as you need — sprint boards, content calendars, personal todos, client workspaces. The free plan is truly unlimited.',
+    highlights: ['Unlimited everything in free plan', 'Custom workflows & templates', 'Drag-and-drop with keyboard support'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M12 6v6l4 2"/></svg>`,
+    title: 'AI-powered card summaries.',
+    desc: 'One click to summarize any card. AI reads the content, extracts next steps, surfaces blockers, and writes a clean standup summary.',
+    highlights: ['Smart card summaries', 'Blockers detection', 'Daily standup generator'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+    title: 'Pomodoro focus timer.',
+    desc: 'The only kanban with a built-in Pomodoro timer per card. 25 minutes of deep work, 5 minutes of rest. No separate app needed.',
+    highlights: ['Per-card timer', 'Focus mode (hides everything but card)', 'Session history'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>`,
+    title: 'Time tracking + heatmap.',
+    desc: 'See exactly where your time goes with a beautiful weekly heatmap. Track time per card, export reports. Built-in, not a $12 addon.',
+    highlights: ['Per-card time tracking', 'Weekly heatmap visualization', 'CSV export'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
+    title: 'Public share links.',
+    desc: 'Share a board with anyone via a single URL. They see a beautiful read-only view — no account, no signup, no paywall.',
+    size: 'feature--span-lg-2',
+    highlights: ['Read-only public links', 'Password protection', 'Expiry dates & domain whitelist'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    title: 'Real-time collaboration.',
+    desc: 'Sub-50ms presence updates. See who\'s viewing the same board, watch edits land instantly. No refreshing, no conflicts.',
+    highlights: ['Live cursors', 'Instant sync', 'Conflict resolution'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    title: 'Offline-first. Always available.',
+    desc: 'Every change writes to IndexedDB before touching the network. Board through flights, tunnels, or coffee shops with no wifi.',
+    highlights: ['Full offline support', 'Auto-sync on reconnect', 'Works in airplane mode'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+    title: 'Keyboard-first. Vim mode included.',
+    desc: 'Press ⌘K for the command palette. J/K to navigate cards. F for focus mode. Ctrl+V to paste images.',
+    size: 'feature--span-lg-2',
+    highlights: ['Command palette (⌘K)', 'Vim-style navigation', 'Custom shortcuts'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+    title: 'Notion & Trello import.',
+    desc: 'Migrate from Trello, Notion, Asana, or ClickUp in under a minute. We preserve labels, members, due dates, checklists, and attachments.',
+    highlights: ['Trello JSON import', 'Notion database import', 'CSV import'],
+  },
+  {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    title: 'PWA — installs like native.',
+    desc: 'Add KanbanBoardFree to your home screen for a near-native experience — including offline support, push notifications, and biometric unlock.',
+    highlights: ['Installable PWA', 'Push notifications', 'Biometric unlock'],
+  },
+];
+---
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="section__head" style="text-align:center;">
+    <p class="section__label">Everything you need</p>
+    <h2 id="features-title" class="section__title">Features your current tool charges extra for.</h2>
+    <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+      KanbanBoardFree ships with every feature project teams actually need. No Pro plan required badges,
+      no per-seat taxes, no surprise paywalls.
+    </p>
+  </div>
+
+  <div class="features">
+    {features.map((f) => (
+      <article class={`feature ${f.size || ''} reveal`}>
+        <div class="feature__icon" set:html={f.icon}></div>
+        <h3 class="feature__title" set:html={f.title}></h3>
+        <p class="feature__desc">{f.desc}</p>
+        <ul class="feature__list">
+          {f.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

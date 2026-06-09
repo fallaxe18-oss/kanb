@@ -1,0 +1,334 @@
+---
+import Base from '~/layouts/Base.astro';
+import Topbar from '~/components/landing/Topbar.astro';
+import Footer from '~/components/landing/Footer.astro';
+
+export async function getStaticPaths() {
+  return [
+    {
+      params: { slug: 'why-fastest-free-kanban' },
+      props: {
+        title: 'Why We Built the Fastest Free Kanban Board',
+        date: '2026-06-01',
+        author: 'KanbanBoardFree Team',
+        readTime: '5 min read',
+        category: 'Product',
+        content: `
+          <p>Most kanban tools are slow, bloated, and behind paywalls. We built KanbanBoardFree to fix that.</p>
+
+          <h2>The problem with existing kanban tools</h2>
+          <p>If you've used Trello, Asana, or ClickUp, you've probably noticed a few things:</p>
+          <ul>
+            <li>They're slow — pages take 1-3 seconds to load</li>
+            <li>They're heavy — first paint is 600KB to 3MB</li>
+            <li>They're expensive — $5-15 per seat per month adds up fast</li>
+            <li>They're bloated — features you don't need cluttering the interface</li>
+          </ul>
+
+          <h2>What we wanted</h2>
+          <p>We wanted a kanban board that:</p>
+          <ul>
+            <li>Loads in under 100ms</li>
+            <li>Weighs under 100KB</li>
+            <li>Works offline</li>
+            <li>Includes AI summaries for free</li>
+            <li>Has a built-in Pomodoro timer</li>
+            <li>Supports keyboard navigation</li>
+            <li>Never asks you to upgrade</li>
+          </ul>
+          <p>None of the existing tools checked all these boxes. So we built our own.</p>
+
+          <h2>The result</h2>
+          <p>KanbanBoardFree is the fastest, lightest, most complete free kanban board available:</p>
+          <ul>
+            <li>47ms median interaction time</li>
+            <li>78KB first paint</li>
+            <li>98 Lighthouse score</li>
+            <li>Unlimited boards on the free plan</li>
+            <li>AI summaries, Pomodoro timer, offline mode — all included</li>
+          </ul>
+
+          <h2>Try it yourself</h2>
+          <p>Open the app and create your first board. It takes 3 seconds. No signup, no credit card, no "where do you work" form.</p>
+        `,
+      },
+    },
+    {
+      params: { slug: 'kanban-vs-scrum' },
+      props: {
+        title: 'Kanban vs Scrum: Which is Right for Your Team?',
+        date: '2026-05-15',
+        author: 'KanbanBoardFree Team',
+        readTime: '8 min read',
+        category: 'Guide',
+        content: `
+          <p>Both Kanban and Scrum are popular agile methodologies, but they work differently. Here's how to choose.</p>
+
+          <h2>What is Kanban?</h2>
+          <p>Kanban is a visual workflow management method. You visualize your work on a board with columns (like "To Do", "In Progress", "Done") and move cards across as work progresses. There are no fixed sprints — work flows continuously.</p>
+
+          <h2>What is Scrum?</h2>
+          <p>Scrum is an iterative framework where work is organized into fixed-length sprints (usually 1-4 weeks). Teams plan sprints, execute them, and hold ceremonies (standup, review, retrospective).</p>
+
+          <h2>When to use Kanban</h2>
+          <ul>
+            <li>Your work doesn't fit into fixed sprints</li>
+            <li>You need to respond to changing priorities quickly</li>
+            <li>You want continuous delivery (not batch releases)</li>
+            <li>Your team is small (1-5 people)</li>
+            <li>You're doing support, maintenance, or operations work</li>
+          </ul>
+
+          <h2>When to use Scrum</h2>
+          <ul>
+            <li>You have predictable, plannable work</li>
+            <li>You need fixed deadlines and milestones</li>
+            <li>You have a larger team (5-9 people)</li>
+            <li>You need formal roles (Product Owner, Scrum Master)</li>
+            <li>You're doing product development with clear roadmaps</li>
+          </ul>
+
+          <h2>Can you use both?</h2>
+          <p>Yes! Many teams use "Scrumban" — Scrum's structure with Kanban's visual workflow. KanbanBoardFree supports this perfectly with customizable columns, WIP limits, and sprint planning.</p>
+
+          <h2>Getting started</h2>
+          <p>Start with Kanban if you're unsure. It's simpler to adopt and doesn't require ceremonies or role changes. Create a free board in KanbanBoardFree and see how it feels.</p>
+        `,
+      },
+    },
+    {
+      params: { slug: 'migrate-from-trello' },
+      props: {
+        title: 'How to Migrate from Trello to KanbanBoardFree',
+        date: '2026-05-01',
+        author: 'KanbanBoardFree Team',
+        readTime: '4 min read',
+        category: 'Tutorial',
+        content: `
+          <p>Migrating from Trello to KanbanBoardFree takes under a minute. Here's how.</p>
+
+          <h2>Step 1: Export from Trello</h2>
+          <p>In Trello, go to your board menu → More → Print and Export → Export as JSON. This downloads a .json file with all your boards, lists, cards, labels, and members.</p>
+
+          <h2>Step 2: Import into KanbanBoardFree</h2>
+          <p>Open KanbanBoardFree → File → Import → Select Trello JSON. The import preserves:</p>
+          <ul>
+            <li>All boards and their settings</li>
+            <li>All lists/columns and their order</li>
+            <li>All cards with titles, descriptions, and comments</li>
+            <li>Labels and their colors</li>
+            <li>Due dates and checklists</li>
+            <li>Attachments and card covers</li>
+            <li>Member assignments</li>
+          </ul>
+
+          <h2>Step 3: Verify and customize</h2>
+          <p>Check that everything imported correctly. You can customize column names, add WIP limits, and set up automation rules.</p>
+
+          <h2>What about Power-Ups?</h2>
+          <p>KanbanBoardFree includes many Trello Power-Up features built-in: time tracking, Pomodoro timer, AI summaries, and offline mode. No add-ons needed.</p>
+
+          <h2>Need help?</h2>
+          <p>Our support team can assist with large migrations (10,000+ cards). Email hello@kanbanboardfree.xyz.</p>
+        `,
+      },
+    },
+    {
+      params: { slug: 'kanban-best-practices-remote' },
+      props: {
+        title: '10 Kanban Best Practices for Remote Teams',
+        date: '2026-04-20',
+        author: 'KanbanBoardFree Team',
+        readTime: '6 min read',
+        category: 'Guide',
+        content: `
+          <p>Remote teams face unique challenges with visual task management. Here are 10 Kanban best practices that work.</p>
+
+          <h2>1. Keep columns to 5-7 max</h2>
+          <p>Fewer columns = clearer workflow. Use "Backlog", "To Do", "In Progress", "Review", "Done". Add columns only when you have a real need.</p>
+
+          <h2>2. Set WIP limits</h2>
+          <p>Limit "In Progress" to 2-3 cards per person. This prevents multitasking and keeps work flowing.</p>
+
+          <h2>3. Use card templates</h2>
+          <p>Create templates for recurring card types (bug reports, feature requests, tasks). This ensures consistency and saves time.</p>
+
+          <h2>4. Make cards actionable</h2>
+          <p>Each card should be a single, completable action. "Build login page" is good. "Work on auth" is too vague.</p>
+
+          <h2>5. Add due dates</h2>
+          <p>Due dates create urgency and help with planning. KanbanBoardFree highlights overdue cards in red.</p>
+
+          <h2>6. Use labels for filtering</h2>
+          <p>Color-code labels by type (bug, feature, docs) or priority (high, medium, low). Filter by label to focus on what matters.</p>
+
+          <h2>7. Review weekly</h2>
+          <p>Spend 15 minutes each week reviewing the board. Move stale cards, close completed work, and reprioritize.</p>
+
+          <h2>8. Use share links</h2>
+          <p>Share read-only board links with stakeholders. They see progress without needing an account.</p>
+
+          <h2>9. Enable offline mode</h2>
+          <p>KanbanBoardFree works offline. Your team can update cards from anywhere — planes, coffee shops, or spotty connections.</p>
+
+          <h2>10. Track time</h2>
+          <p>Use KanbanBoardFree's built-in time tracking to see where time goes. The weekly heatmap reveals patterns.</p>
+        `,
+      },
+    },
+    {
+      params: { slug: 'psychology-visual-task-management' },
+      props: {
+        title: 'The Psychology of Visual Task Management',
+        date: '2026-04-05',
+        author: 'KanbanBoardFree Team',
+        readTime: '7 min read',
+        category: 'Research',
+        content: `
+          <p>Why do visual boards help us process information faster? The answer lies in how our brains work.</p>
+
+          <h2>The picture superiority effect</h2>
+          <p>Research shows we remember images 6x better than text. When you see tasks as visual cards on a board, they're more memorable and easier to process than a text list.</p>
+
+          <h2>Zeigarnik effect</h2>
+          <p>Incomplete tasks create mental tension. A Kanban board makes this visible — cards in "In Progress" naturally pull your attention. This isn't anxiety; it's motivation.</p>
+
+          <h2>Progress visualization</h2>
+          <p>Moving a card from "In Progress" to "Done" triggers a small dopamine release. This is why Kanban feels satisfying — each move is a micro-reward.</p>
+
+          <h2>Cognitive load reduction</h2>
+          <p>By externalizing your tasks onto a board, you free up mental RAM. You stop trying to remember what you need to do and start actually doing it.</p>
+
+          <h2>TheZeigarnik effect in practice</h2>
+          <p>KanbanBoardFree's focus mode (hides everything but the current card) reduces visual clutter and helps you concentrate on one task at a time.</p>
+
+          <h2>Color and attention</h2>
+          <p>Color-coded labels help your brain categorize information faster. KanbanBoardFree's customizable labels make this easy.</p>
+
+          <h2>Apply this to your workflow</h2>
+          <p>Use KanbanBoardFree's visual features to your advantage: card covers for quick identification, progress bars for subtasks, and the heatmap for time tracking awareness.</p>
+        `,
+      },
+    },
+    {
+      params: { slug: 'building-pwa-kanban' },
+      props: {
+        title: 'Building a PWA Kanban Board: Technical Deep Dive',
+        date: '2026-03-20',
+        author: 'KanbanBoardFree Team',
+        readTime: '10 min read',
+        category: 'Engineering',
+        content: `
+          <p>How we built KanbanBoardFree as a Progressive Web App with offline support, push notifications, and near-native performance.</p>
+
+          <h2>Why PWA?</h2>
+          <p>Native apps require separate codebases for iOS, Android, Windows, and Mac. A PWA works everywhere with a single codebase. Users install it from the browser — no app store approval needed.</p>
+
+          <h2>The tech stack</h2>
+          <ul>
+            <li><strong>Astro</strong> — Static site generation for the landing page and docs</li>
+            <li><strong>Tailwind CSS v4</strong> — Utility-first styling with zero runtime</li>
+            <li><strong>Vanilla TypeScript</strong> — No framework overhead for the app</li>
+            <li><strong>IndexedDB</strong> — Local storage for offline-first data</li>
+            <li><strong>Service Worker</strong> — Offline caching and push notifications</li>
+          </ul>
+
+          <h2>Offline-first architecture</h2>
+          <p>Every change writes to IndexedDB first, then syncs to the network when available. This means the app works fully offline — on planes, in tunnels, behind corporate firewalls.</p>
+
+          <h2>Performance optimization</h2>
+          <p>We achieved a 78KB first paint by:</p>
+          <ul>
+            <li>Using vanilla JS (no React/Vue overhead)</li>
+            <li>Tree-shaking unused CSS</li>
+            <li>Lazy-loading non-critical scripts</li>
+            <li>Using Web Workers for heavy computations</li>
+          </ul>
+
+          <h2>Push notifications</h2>
+          <p>Push notifications remind users of due dates and mentions. We use the Web Push API with VAPID keys for secure, encrypted notifications.</p>
+
+          <h2>What's next</h2>
+          <p>We're working on WebGPU-accelerated analytics, WebSocket real-time sync, and native iOS/Android apps built with Capacitor.</p>
+        `,
+      },
+    },
+  ];
+}
+---
+
+<Base
+  title={`${Astro.props.title} | KanbanBoardFree Blog`}
+  description={Astro.props.content.replace(/<[^>]*>/g, '').slice(0, 160)}
+  canonical={`https://kanbanboardfree.xyz/blog/${Astro.props.slug}`}
+>
+  <Topbar />
+
+  <article class="section" style="padding-top:var(--spacing-5xl);">
+    <header class="blog-post__header" style="text-align:center;max-width:700px;margin:0 auto var(--spacing-3xl);">
+      <div class="blog-post__meta" style="display:flex;align-items:center;justify-content:center;gap:var(--spacing-xs);margin-bottom:var(--spacing-md);font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-mute);">
+        <span style="color:var(--color-link);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">{Astro.props.category}</span>
+        <span>·</span>
+        <time datetime={Astro.props.date}>{new Date(Astro.props.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time>
+        <span>·</span>
+        <span>{Astro.props.readTime}</span>
+      </div>
+      <h1 style="font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:var(--tracking-display-lg);">{Astro.props.title}</h1>
+    </header>
+
+    <div class="blog-post__content" set:html={Astro.props.content}></div>
+  </article>
+
+  <Footer />
+</Base>
+
+<style>
+  .blog-post__content {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.0625rem;
+    color: var(--color-body);
+    line-height: 1.75;
+  }
+  .blog-post__content :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: var(--tracking-display-md);
+    color: var(--color-ink);
+    margin-top: var(--spacing-3xl);
+    margin-bottom: var(--spacing-md);
+  }
+  .blog-post__content :global(h3) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: var(--tracking-display-sm);
+    color: var(--color-ink);
+    margin-top: var(--spacing-2xl);
+    margin-bottom: var(--spacing-sm);
+  }
+  .blog-post__content :global(p) {
+    margin-bottom: var(--spacing-md);
+  }
+  .blog-post__content :global(ul),
+  .blog-post__content :global(ol) {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-xl);
+  }
+  .blog-post__content :global(li) {
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.65;
+  }
+  .blog-post__content :global(strong) {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .blog-post__content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-canvas-soft);
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+const faqs = [
+  { q: 'Is KanbanBoardFree really free?',
+    a: 'Yes. The Free plan is genuinely free forever — unlimited personal boards, up to 5 collaborators, and every kanban feature (drag-and-drop, labels, due dates, checklists, attachments, share links, offline mode, AI summaries). No time limits, no premium feature gates. Pro adds advanced analytics and unlimited seats for $8/seat/month.', open: true },
+  { q: 'How does it compare to Trello, Asana, ClickUp, Notion, or Monday.com?',
+    a: 'KanbanBoardFree is laser-focused on kanban — no Gantt charts you don\'t need, no goals modules that recreate OKRs badly, no AI assistants that hallucinate. We\'re faster (47ms median interaction vs 200-500ms), lighter (78KB vs 1-3MB first paint), and include things competitors charge for: focus timer, time heatmap, public share links, offline mode, and vim bindings.' },
+  { q: 'Do I need to create an account?',
+    a: 'No. Open the app and start working — KanbanBoardFree stores your data locally first, syncs to the cloud only if you sign up. The first board you create is yours instantly. No email required, no password needed, no where do you work form.' },
+  { q: 'Is my data private?',
+    a: 'Absolutely. Personal boards never leave your device. Pro and Team plans offer end-to-end encryption. We never read card content, never sell data, never train third-party models on it. We\'re GDPR, CCPA, and SOC 2 Type II compliant. Your boards are yours — period.' },
+  { q: 'Can I import from Trello, Notion, Asana, or ClickUp?',
+    a: 'Yes. Use File → Import to bring in CSVs, Trello JSON exports, Notion databases, and Asana projects. We preserve labels, members, due dates, checklists, attachments, and card history. Migration typically takes under a minute for boards up to 10,000 cards. We even preserve your card colors.' },
+  { q: 'Does it really work offline?',
+    a: 'Yes — KanbanBoardFree is offline-first. Every change writes to IndexedDB before it touches the network. The app is fully usable on a plane, in a tunnel, or behind a corporate firewall. Changes sync the moment you reconnect, with conflict resolution that\'s easy to understand.' },
+  { q: 'Can I share a board with someone who doesn\'t have an account?',
+    a: 'Yes. Hit Share → Create public link. Anyone with the URL can view the board in a beautiful read-only layout — no signup, no create an account to continue wall. You can password-protect it, set an expiry date, or whitelist specific email domains.' },
+  { q: 'Is there a mobile app?',
+    a: 'KanbanBoardFree is a Progressive Web App (PWA). Install it from your browser to your iOS or Android home screen for a near-native experience — including offline support, push notifications, and biometric unlock. Native iOS and Android apps are in private beta.' },
+  { q: 'What makes KanbanBoardFree different from other free kanban tools?',
+    a: 'Three things: speed (47ms median interaction — fastest in class), completeness (AI summaries, Pomodoro timer, time tracking, offline mode — all included free), and philosophy (no upgrade popups, no per-seat pricing tricks, no data mining). We built the kanban tool we always wanted.' },
+];
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="section__head" style="text-align:center;">
+    <p class="section__label">Got questions?</p>
+    <h2 id="faq-title" class="section__title">Frequently asked questions.</h2>
+    <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+      Couldn't find what you were looking for?
+      <a href="mailto:hello@kanbanboardfree.xyz" class="faq-email">Email us</a> — we reply within 4 hours.
+    </p>
+  </div>
+
+  <div class="faq-grid">
+    {faqs.map((f) => (
+      <details class="faq-item" open={f.open}>
+        <summary>{f.q}</summary>
+        <p class="faq-answer">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

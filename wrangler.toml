@@ -1,0 +1,11 @@
+# wrangler.toml — Cloudflare Pages config
+# Two ways to deploy:
+#   1) Connect this repo to Cloudflare Pages dashboard (recommended)
+#   2) `npm run cf:deploy`  (uses wrangler CLI; reads this file)
+name = "kanbanboardfree"
+compatibility_date = "2026-06-01"
+pages_build_output_dir = "./dist"
+
+# Optional: production branch + preview branches
+# [env.preview]
+# name = "stack-kanban-preview"

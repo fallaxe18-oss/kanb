@@ -1,0 +1,58 @@
+---
+const columns = [
+  { title: 'Product', links: [
+    { label: 'Features', href: '/#features' },
+    { label: 'Compare',  href: '/#compare' },
+    { label: 'Pricing',  href: '/#pricing' },
+    { label: 'Changelog', href: '/docs/changelog' },
+    { label: 'Templates', href: '/docs/templates' },
+  ]},
+  { title: 'Resources', links: [
+    { label: 'Keyboard shortcuts', href: '/docs/shortcuts' },
+    { label: 'API docs', href: '/docs/api' },
+    { label: 'Import guide', href: '/docs/import' },
+    { label: 'Blog', href: '/blog' },
+  ]},
+  { title: 'Company', links: [
+    { label: 'About', href: '/about' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms',   href: '/terms' },
+    { label: 'Contact', href: 'mailto:hello@kanbanboardfree.xyz' },
+  ]},
+  { title: 'Compare', links: [
+    { label: 'vs Trello', href: '/compare/trello' },
+    { label: 'vs Asana', href: '/compare/asana' },
+    { label: 'vs ClickUp', href: '/compare/clickup' },
+    { label: 'vs Notion', href: '/compare/notion' },
+  ]},
+];
+---
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <div class="topbar__brand" style="margin-bottom:0;">
+        <span class="topbar__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="18" rx="1.5"/>
+            <rect x="13" y="3" width="7" height="12" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="topbar__name">KanbanBoardFree</span>
+      </div>
+      <p>
+        The best free kanban board online. Unlimited boards, AI summaries, focus timer, real-time collaboration.
+        Built for teams who want to ship, not configure.
+      </p>
+    </div>
+    {columns.map((c) => (
+      <div class="footer__col">
+        <h4>{c.title}</h4>
+        {c.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+    ))}
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 KanbanBoardFree · Free kanban board for everyone</span>
+    <span>Built with care · Carbon-neutral hosting</span>
+  </div>
+</footer>

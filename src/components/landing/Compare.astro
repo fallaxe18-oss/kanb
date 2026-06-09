@@ -1,0 +1,64 @@
+---
+type Cell = 'us' | 'yes' | 'no' | string;
+interface Row { feature: string; us: Cell; t: Cell; a: Cell; c: Cell; n: Cell; m: Cell; }
+const rows: Row[] = [
+  { feature: 'Unlimited boards (free)',                        us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'yes',   m: 'no' },
+  { feature: 'AI card summaries included',                     us: 'us yes', t: 'Add-on', a: '$24/mo',   c: '$9/mo',    n: 'Add-on', m: '$16/mo' },
+  { feature: 'Built-in Pomodoro focus timer',                  us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'no',    m: 'no' },
+  { feature: 'Public share link (no signup)',                   us: 'us yes', t: 'yes',   a: 'no',       c: 'no',       n: 'yes',   m: 'no' },
+  { feature: 'Offline-first (works in airplane mode)',          us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'no',    m: 'no' },
+  { feature: 'Focus mode (single card view)',                   us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'no',    m: 'no' },
+  { feature: 'Vim-style keyboard navigation',                   us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'no',    m: 'no' },
+  { feature: 'Time tracking with heatmap',                      us: 'us yes', t: '$5/mo', a: '$24/mo',   c: '$9/mo',    n: 'no',    m: '$16/mo' },
+  { feature: 'End-to-end encryption',                           us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'no',    m: 'no' },
+  { feature: 'Page weight (first paint)',                       us: 'us yes', t: '620 KB', a: '1.1 MB',  c: '2.4 MB',   n: '3.1 MB', m: '1.8 MB' },
+  { feature: 'No upgrade popups',                               us: 'us yes', t: 'no',    a: 'no',       c: 'no',       n: 'yes',   m: 'no' },
+  { feature: 'Lighthouse performance score',                    us: 'us yes', t: '78',    a: '62',       c: '54',       n: '71',    m: '58' },
+];
+const renderCell = (v: string) => {
+  if (v === 'yes') return '<span class="check">✓</span>';
+  if (v === 'no') return '<span class="cross">×</span>';
+  return v;
+};
+const tools = ['KanbanBoardFree', 'Trello', 'Asana', 'ClickUp', 'Notion', 'Monday.com'];
+const abbr = ['kbf', 't', 'a', 'c', 'n', 'm'];
+---
+<section class="section" id="compare" aria-labelledby="compare-title">
+  <div class="section__head" style="text-align:center;">
+    <p class="section__label">Honest comparison</p>
+    <h2 id="compare-title" class="section__title">We don't gate features behind paywalls.</h2>
+    <p class="section__desc" style="margin-left:auto;margin-right:auto;">
+      Most kanban tools charge $12+/seat for basic features. Here's how KanbanBoardFree
+      stacks up against Trello, Asana, ClickUp, Notion, and Monday.com.
+    </p>
+  </div>
+
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>KanbanFree</th>
+          <th>Trello</th>
+          <th>Asana</th>
+          <th>ClickUp</th>
+          <th>Notion</th>
+          <th>Monday</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td set:html={r.feature}></td>
+            <td class="col-us" set:html={renderCell(r.us === 'us yes' ? 'yes' : r.us === 'us no' ? 'no' : r.us)}></td>
+            <td class={r.t === 'yes' ? 'check' : r.t === 'no' ? 'cross' : ''} set:html={renderCell(r.t)}></td>
+            <td class={r.a === 'yes' ? 'check' : r.a === 'no' ? 'cross' : ''} set:html={renderCell(r.a)}></td>
+            <td class={r.c === 'yes' ? 'check' : r.c === 'no' ? 'cross' : ''} set:html={renderCell(r.c)}></td>
+            <td class={r.n === 'yes' ? 'check' : r.n === 'no' ? 'cross' : ''} set:html={renderCell(r.n)}></td>
+            <td class={r.m === 'yes' ? 'check' : r.m === 'no' ? 'cross' : ''} set:html={renderCell(r.m)}></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

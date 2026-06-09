@@ -1,0 +1,29 @@
+name = "kanban-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Routes the API at /api/* on your custom domain
+# Must be a route you control. Update after deploy.
+# routes = ["kanbanboardfree.xyz/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kanban"
+database_id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+
+# JWT secret — set via `wrangler secret put JWT_SECRET`
+# [vars]
+# JWT_SECRET — MUST be set via `wrangler secret put JWT_SECRET` for production
+
+[[durable_objects.bindings]]
+name = "BOARD_ROOM"
+class_name = "BoardRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["BoardRoom"]
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "kanban-uploads"

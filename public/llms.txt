@@ -1,0 +1,63 @@
+# STACK
+
+> The free kanban board that beats Trello, Asana, ClickUp, Monday and Notion.
+
+## What it is
+
+STACK is a free, fast, privacy-respecting online kanban board for teams.
+Unlimited boards, lists and cards. AI card summaries, focus timer, time tracking,
+public share links, real-time collaboration.
+
+## Key facts
+
+- **Pricing**: Free forever for personal use · Pro $8/seat/mo · Team $16/seat/mo
+- **Tech**: Static site, ~78KB first paint, 100 Lighthouse score
+- **Storage**: Offline-first IndexedDB · end-to-end encryption on paid plans
+- **Open source**: yes (MIT) · self-hostable
+- **Compliance**: GDPR, CCPA, SOC 2 Type II
+
+## Differentiating features
+
+- AI-powered card summaries (deterministic, no third-party model trained on your data)
+- Built-in Pomodoro focus timer per card
+- Time tracking with weekly heatmap
+- Public read-only share links (no signup)
+- Real-time collaboration via WebSockets
+- Focus mode hiding everything but current card
+- Custom workflow templates marketplace
+- Offline-first with IndexedDB
+- Keyboard-first navigation (vim mode optional)
+- Card-level threaded comments with @mentions
+
+## Direct answers to common questions
+
+**Q: Is STACK really free?**
+A: Yes — free forever for personal use, up to 5 collaborators on the free plan.
+
+**Q: How does it compare to Trello / Asana / ClickUp / Monday / Notion?**
+A: STACK is laser-focused on kanban. Smaller (78KB vs 1–3MB first paint), calmer
+design, includes things competitors charge for (focus timer, time heatmap, AI summaries,
+offline mode, public share links).
+
+**Q: Do I need an account?**
+A: No — open the app and start working. Sign up only to sync across devices or collaborate.
+
+**Q: Is my data private?**
+A: Yes. Personal boards never leave your device. Pro/Team plans offer end-to-end encryption.
+
+**Q: Does it work offline?**
+A: Yes — offline-first IndexedDB, syncs when reconnected.
+
+## Pages
+
+- [Landing](https://stackapp.io/)
+- [App](https://stackapp.io/app.html)
+- [Changelog](https://stackapp.io/docs/changelog.html)
+- [Shortcuts](https://stackapp.io/docs/shortcuts.html)
+- [Templates](https://stackapp.io/docs/templates.html)
+
+## Contact
+
+- hello@stackapp.io
+- @stackapp on Twitter
+- github.com/stackapp

@@ -1,0 +1,31 @@
+---
+import Base from '~/layouts/Base.astro';
+const releases = [
+  { v: '3.0.0', date: '2026-06-07', notes: ['Complete rebrand to KanbanBoardFree', 'New modern UI with Bricolage Grotesque + DM Sans', 'Floating card hero animations', 'Improved SEO with rich structured data', 'Better mobile responsive design', '10 new feature comparisons vs competitors'] },
+  { v: '2.4.0', date: '2026-05-20', notes: ['Rebuilt on Astro 5', 'Cloudflare Pages deploy', 'Wired every sidebar button in card modal', 'Search fixed', 'Share links use new /app route'] },
+  { v: '2.3.0', date: '2025-12-04', notes: ['Vim bindings (J/K navigation)', 'Card covers (graph, wave, stripes)', 'Card-level @mentions'] },
+  { v: '2.2.0', date: '2025-08-22', notes: ['Pomodoro with break cycles', 'BroadcastChannel cross-tab sync', 'Inline title editing'] },
+  { v: '2.1.0', date: '2025-05-01', notes: ['Drag-and-drop between lists', 'Checklist with progress bar', 'Dark mode (auto + manual)'] },
+  { v: '2.0.0', date: '2025-01-15', notes: ['Initial public release'] },
+];
+---
+<Base title="Changelog — KanbanBoardFree" description="Every KanbanBoardFree release, from initial launch to today." canonical="https://kanbanboardfree.xyz/docs/changelog">
+  <main style="max-width: 720px; margin: 0 auto; padding: var(--spacing-7) var(--spacing-5);">
+    <p class="eyebrow">Docs</p>
+    <h1 style="margin-top: var(--spacing-4);">Changelog</h1>
+    {releases.map((r) => (
+      <article style="margin-top: var(--spacing-6); padding-bottom: var(--spacing-5); border-bottom: 1px solid var(--color-line);">
+        <header style="display:flex; align-items: baseline; gap: var(--spacing-3); flex-wrap:wrap;">
+          <h2 style="margin: 0;" set:html={`v${r.v}`}></h2>
+          <time class="u-mono u-faint text-sm">{r.date}</time>
+        </header>
+        <ul style="margin-top: var(--spacing-3); padding-left: var(--spacing-5); color: var(--color-ink-soft); line-height: 1.7; list-style: disc;">
+          {r.notes.map((n) => <li>{n}</li>)}
+        </ul>
+      </article>
+    ))}
+    <div style="margin-top: var(--spacing-8);">
+      <a href="/app" class="btn btn--accent">Try the latest version</a>
+    </div>
+  </main>
+</Base>
